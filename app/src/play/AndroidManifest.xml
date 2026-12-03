@@ -5,4 +5,37 @@
          explicit in-app opt-in and Health Connect permission grant. -->
     <uses-permission android:name="android.permission.health.READ_SLEEP" />
 
+    <!-- Android 11-13: without package visibility, HealthConnectClient.getSdkStatus()
+         cannot see the installed Health Connect app and reports
+         SDK_UNAVAILABLE_PROVIDER_UPDATE_REQUIRED even when it is up to date. -->
+    <queries>
+        <package android:name="com.google.android.apps.healthdata" />
+    </queries>
+
+    <application>
+        <!-- Health Connect closes its permission sheet without granting anything
+             unless the app declares a privacy rationale screen. -->
+        <activity
+            android:name=".data.health.HealthPermissionsRationaleActivity"
+            android:exported="true"
+            android:theme="@style/Theme.AlarmClockXtreme">
+            <!-- Android 13 and lower -->
+            <intent-filter>
+                <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
+            </intent-filter>
+        </activity>
+
+        <!-- Android 14 and higher -->
+        <activity-alias
+            android:name=".data.health.ViewPermissionUsageActivity"
+            android:exported="true"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+            android:targetActivity=".data.health.HealthPermissionsRationaleActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
+    </application>
+
 </manifest>

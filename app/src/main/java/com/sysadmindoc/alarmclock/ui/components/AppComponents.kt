@@ -2,6 +2,11 @@
 
 package com.sysadmindoc.alarmclock.ui.components
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.runtime.remember
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -100,11 +105,12 @@ import androidx.compose.ui.res.stringResource
 import com.sysadmindoc.alarmclock.R
 
 // ─── Shared shape tokens ───────────────────────────────────────────────────
-val AppCardShape = RoundedCornerShape(12.dp)
-val AppTileShape = RoundedCornerShape(10.dp)
-val AppChipShape = RoundedCornerShape(8.dp)
-val AppInputShape = RoundedCornerShape(8.dp)
-val AppButtonShape = RoundedCornerShape(10.dp)
+// Concentric with the 22dp card and its 16dp inset (see Theme.kt).
+val AppCardShape = RoundedCornerShape(22.dp)
+val AppTileShape = RoundedCornerShape(12.dp)
+val AppChipShape = RoundedCornerShape(percent = 50)
+val AppInputShape = RoundedCornerShape(12.dp)
+val AppButtonShape = RoundedCornerShape(14.dp)
 
 /**
  * Widens a child by [bleed] on both sides, past its parent's padding. Settings
@@ -164,22 +170,17 @@ fun AlarmClockHeroHeader(
         } else {
             modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            SurfaceMedium,
-                            HeaderBottom
-                        )
-                    )
-                )
+                // Flat, like an iOS large-title navigation bar: the page
+                // colour runs straight up under the status bar.
+                .background(HeaderBottom)
         }
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .statusBarsPadding()
-                .padding(horizontal = 20.dp, vertical = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+                .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -217,7 +218,11 @@ fun AlarmClockHeroHeader(
                     Text(
                         text = title,
                         color = TextPrimary,
-                        style = MaterialTheme.typography.headlineMedium,
+                        style = if (onBack != null) {
+                            MaterialTheme.typography.headlineSmall
+                        } else {
+                            MaterialTheme.typography.headlineLarge
+                        },
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -226,7 +231,7 @@ fun AlarmClockHeroHeader(
                         // ("Start a precise running timer and mark la…").
                         Text(
                             text = subtitle,
-                            color = TextSecondary,
+                            color = TextMuted,
                             style = MaterialTheme.typography.bodyMedium,
                             minLines = subtitleMinLines,
                             maxLines = 2,
@@ -267,7 +272,7 @@ fun AlarmClockHeroHeader(
 fun AppSurfaceCard(
     modifier: Modifier = Modifier,
     highlighted: Boolean = false,
-    contentPadding: PaddingValues = PaddingValues(18.dp),
+    contentPadding: PaddingValues = PaddingValues(16.dp),
     // Pass the click here rather than as a clickable modifier: the modifier
     // sits outside the card's clip, so its ripple drew square corners.
     onClick: (() -> Unit)? = null,
@@ -287,7 +292,7 @@ fun AppSurfaceCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(contentPadding),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
             content = content
         )
     }
@@ -449,8 +454,8 @@ private fun AppSectionTitleText(title: String, description: String?) {
         if (!description.isNullOrBlank()) {
             Text(
                 text = description,
-                color = TextSecondary,
-                style = MaterialTheme.typography.bodySmall
+                color = TextMuted,
+                style = MaterialTheme.typography.bodyMedium
             )
         }
     }
@@ -490,7 +495,7 @@ fun AppStatusChip(
 ) {
     val shapeTokens = LocalAppShapeTokens.current
     val minHeight = if (onClick != null) 40.dp else 28.dp
-    val horizontalPadding = if (onClick != null) 12.dp else 9.dp
+    val horizontalPadding = if (onClick != null) 14.dp else 11.dp
     val chipContent: @Composable () -> Unit = {
         Row(
             modifier = Modifier
@@ -532,7 +537,7 @@ fun AppStatusChip(
         Surface(
             modifier = modifier,
             shape = shapeTokens.chip,
-            color = color.copy(alpha = 0.10f),
+            color = color.copy(alpha = 0.14f),
             tonalElevation = 0.dp,
             content = chipContent
         )
@@ -829,8 +834,8 @@ fun AppFilterChip(
     val isSelected = selected
     val shapeTokens = LocalAppShapeTokens.current
     val accent = MaterialTheme.colorScheme.primary
-    val containerColor = if (isSelected) accent.copy(alpha = 0.16f) else SurfaceLight
-    val labelColor = if (isSelected) accent else TextSecondary
+    val containerColor = if (isSelected) accent.copy(alpha = 0.20f) else SurfaceLight
+    val labelColor = if (isSelected) accent else TextPrimary
     // semantics {} is not a composable scope, so resolve this first.
     val selectionStateDescription = if (isSelected) {
         stringResource(R.string.settings_selected)
@@ -838,9 +843,21 @@ fun AppFilterChip(
         stringResource(R.string.settings_not_selected)
     }
 
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val pressScale by animateFloatAsState(
+        targetValue = if (pressed && LocalMotionEnabled.current) 0.96f else 1f,
+        animationSpec = tween(durationMillis = 120, easing = FastOutSlowInEasing),
+        label = "filter-chip-press"
+    )
     Surface(
+        interactionSource = interactionSource,
         modifier = modifier
             .minimumInteractiveComponentSize()
+            .graphicsLayer {
+                scaleX = pressScale
+                scaleY = pressScale
+            }
             .semantics {
                 role = Role.Button
                 if (!accessibilityLabel.isNullOrBlank()) {
@@ -859,7 +876,7 @@ fun AppFilterChip(
         Row(
             modifier = Modifier
                 .defaultMinSize(minHeight = 44.dp)
-                .padding(horizontal = 13.dp, vertical = 8.dp),
+                .padding(horizontal = 16.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -918,7 +935,9 @@ fun AppSkeletonBlock(
 @Composable
 fun appOutlinedTextFieldColors() = OutlinedTextFieldDefaults.colors(
     focusedBorderColor = MaterialTheme.colorScheme.primary,
-    unfocusedBorderColor = BorderSubtle,
+    // Filled like an iOS field: no stroke at rest, the accent only when focused.
+    unfocusedBorderColor = Color.Transparent,
+    disabledBorderColor = Color.Transparent,
     focusedTextColor = TextPrimary,
     unfocusedTextColor = TextPrimary,
     focusedLabelColor = MaterialTheme.colorScheme.primary,
@@ -935,7 +954,8 @@ fun appOutlinedTextFieldColors() = OutlinedTextFieldDefaults.colors(
     errorLeadingIconColor = MaterialTheme.colorScheme.error,
     errorTrailingIconColor = MaterialTheme.colorScheme.error,
     focusedContainerColor = SurfaceLight,
-    unfocusedContainerColor = SurfaceLight.copy(alpha = 0.8f),
+    unfocusedContainerColor = SurfaceLight,
+    disabledContainerColor = SurfaceLight.copy(alpha = 0.6f),
     focusedPlaceholderColor = TextMuted,
     unfocusedPlaceholderColor = TextMuted
 )
@@ -988,7 +1008,7 @@ fun appSwitchColors() = SwitchDefaults.colors(
     checkedBorderColor = MaterialTheme.colorScheme.primary,
     uncheckedThumbColor = ToggleOff,
     uncheckedTrackColor = ToggleTrackOff,
-    uncheckedBorderColor = BorderSubtle,
+    uncheckedBorderColor = Color.Transparent,
     // M3's disabled defaults paint a dark surface-colored thumb that reads as
     // a broken control on these cards; a dimmed copy of the live state reads
     // as "locked" instead.
@@ -997,7 +1017,7 @@ fun appSwitchColors() = SwitchDefaults.colors(
     disabledCheckedBorderColor = Color.Transparent,
     disabledUncheckedThumbColor = ToggleOff.copy(alpha = 0.38f),
     disabledUncheckedTrackColor = ToggleTrackOff.copy(alpha = 0.38f),
-    disabledUncheckedBorderColor = BorderSubtle
+    disabledUncheckedBorderColor = Color.Transparent
 )
 
 /**
@@ -1015,11 +1035,11 @@ fun BottomNavContainer(
             .fillMaxWidth()
             .navigationBarsPadding(),
         shape = RoundedCornerShape(0.dp),
-        color = SurfaceMedium,
+        color = SurfaceMedium.copy(alpha = 0.96f),
         shadowElevation = 0.dp
     ) {
         Column {
-            HorizontalDivider(color = BorderSubtle)
+            HorizontalDivider(thickness = 0.5.dp, color = BorderSubtle)
             Box(
                 modifier = Modifier
                     .fillMaxWidth()

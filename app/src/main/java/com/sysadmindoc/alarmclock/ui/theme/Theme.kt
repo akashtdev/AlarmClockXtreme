@@ -38,38 +38,41 @@ data class AppShapeTokens(
     val bottomNav: Shape
 )
 
+// Concentric radii: a 22dp card with 16dp padding holds 12dp tiles and
+// fields (roughly 22 - 16 + a little optical slack, as iOS does). Chips are
+// capsules. Material's 8dp everywhere read as boxy.
 private val StandardShapeTokens = AppShapeTokens(
-    card = RoundedCornerShape(8.dp),
-    tile = RoundedCornerShape(8.dp),
-    chip = RoundedCornerShape(8.dp),
-    iconContainer = RoundedCornerShape(8.dp),
-    bottomNav = RoundedCornerShape(8.dp)
+    card = RoundedCornerShape(22.dp),
+    tile = RoundedCornerShape(12.dp),
+    chip = RoundedCornerShape(percent = 50),
+    iconContainer = RoundedCornerShape(10.dp),
+    bottomNav = RoundedCornerShape(0.dp)
 )
 
 private val ExpressiveShapeTokens = AppShapeTokens(
-    card = RoundedCornerShape(12.dp),
-    tile = RoundedCornerShape(10.dp),
-    chip = RoundedCornerShape(8.dp),
-    iconContainer = RoundedCornerShape(12.dp),
-    bottomNav = RoundedCornerShape(12.dp)
+    card = RoundedCornerShape(26.dp),
+    tile = RoundedCornerShape(16.dp),
+    chip = RoundedCornerShape(percent = 50),
+    iconContainer = RoundedCornerShape(14.dp),
+    bottomNav = RoundedCornerShape(0.dp)
 )
 
 val LocalAppShapeTokens = compositionLocalOf { StandardShapeTokens }
 
 private val AppShapes = Shapes(
     extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(8.dp),
-    medium = RoundedCornerShape(8.dp),
-    large = RoundedCornerShape(8.dp),
-    extraLarge = RoundedCornerShape(8.dp)
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(14.dp),
+    large = RoundedCornerShape(22.dp),
+    extraLarge = RoundedCornerShape(28.dp)
 )
 
 private val ExpressiveMaterialShapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(10.dp),
-    medium = RoundedCornerShape(10.dp),
-    large = RoundedCornerShape(12.dp),
-    extraLarge = RoundedCornerShape(12.dp)
+    extraSmall = RoundedCornerShape(10.dp),
+    small = RoundedCornerShape(14.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(26.dp),
+    extraLarge = RoundedCornerShape(32.dp)
 )
 
 private val DarkColorScheme = darkColorScheme(
@@ -94,6 +97,11 @@ private val DarkColorScheme = darkColorScheme(
     onError = accentForeground(AccentRed),
     outline = TextMuted,
     outlineVariant = SurfaceLight,
+    surfaceContainerLowest = SurfaceDark,
+    surfaceContainerLow = SurfaceMedium,
+    surfaceContainer = SurfaceCard,
+    surfaceContainerHigh = SurfaceCard,
+    surfaceContainerHighest = SurfaceLight,
     surfaceTint = BluePrimary,
 )
 
@@ -134,7 +142,12 @@ fun AlarmClockXtremeTheme(
         dynamicDarkColorScheme(context).copy(
             background = SurfaceDark,
             surface = SurfaceMedium,
-            surfaceVariant = SurfaceCard
+            surfaceVariant = SurfaceCard,
+            surfaceContainerLowest = SurfaceDark,
+            surfaceContainerLow = SurfaceMedium,
+            surfaceContainer = SurfaceCard,
+            surfaceContainerHigh = SurfaceCard,
+            surfaceContainerHighest = SurfaceLight
         )
     } else {
         // The accent replaces primary and secondary outright, so the "on"

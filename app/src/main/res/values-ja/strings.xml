@@ -1009,6 +1009,10 @@
     <string name="settings_health_fdroid_permission">F-Droid版ではHealth Connectの権限は要求されません。</string>
     <string name="settings_health_sdk_available">このデバイスで利用可能</string>
     <string name="settings_health_update_needed">更新が必要</string>
+    <string name="settings_health_update_action">ヘルスコネクトを更新</string>
+    <string name="health_rationale_title">睡眠データの使い方</string>
+    <string name="health_rationale_body">Alarm Clock Xtreme がヘルスコネクトから読み取るのは睡眠セッションのみで、設定で「最近の睡眠セッションを読み取る」をオンにした場合に限ります。読み取ったデータは、おやすみ画面と統計画面でアラーム履歴と並べて睡眠時間を表示するために使います。睡眠データはこの端末から出ることはなく、アップロード、共有、販売されることはありません。また、アプリがヘルスコネクトに書き込むこともありません。アクセスはヘルスコネクトでいつでも取り消せます。</string>
+    <string name="health_rationale_done">完了</string>
     <string name="settings_health_unavailable">利用不可</string>
     <string name="settings_health_not_included">含まれていません</string>
     <string name="settings_health_permission_granted">睡眠データへのアクセス許可済み</string>

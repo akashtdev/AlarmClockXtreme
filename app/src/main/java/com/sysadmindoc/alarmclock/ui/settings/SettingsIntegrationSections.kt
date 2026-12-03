@@ -796,6 +796,16 @@ internal fun HealthConnectSection(
                     color = SnoozeYellow
                 )
             }
+            if (summary.availability == HealthConnectAvailability.PROVIDER_UPDATE_REQUIRED) {
+                val context = LocalContext.current
+                Button(
+                    onClick = { openHealthConnectInPlayStore(context) },
+                    shape = AppButtonShape,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(stringResource(R.string.settings_health_update_action))
+                }
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedButton(
                     onClick = { onRequestPermissions?.invoke() },
@@ -812,9 +822,10 @@ internal fun HealthConnectSection(
                         )
                     )
                 }
+                // Stays enabled when Health Connect is unavailable: it is how the
+                // card re-checks after the user updates or installs it.
                 OutlinedButton(
                     onClick = viewModel::refreshHealthConnectSleep,
-                    enabled = summary.isAvailable,
                     shape = AppButtonShape,
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary)
                 ) {
@@ -824,6 +835,24 @@ internal fun HealthConnectSection(
                 }
             }
         }
+    }
+}
+
+private const val HEALTH_CONNECT_PACKAGE = "com.google.android.apps.healthdata"
+
+private fun openHealthConnectInPlayStore(context: android.content.Context) {
+    val market = android.content.Intent(
+        android.content.Intent.ACTION_VIEW,
+        android.net.Uri.parse("market://details?id=$HEALTH_CONNECT_PACKAGE&url=healthconnect%3A%2F%2Fonboarding")
+    ).setPackage("com.android.vending").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+    val web = android.content.Intent(
+        android.content.Intent.ACTION_VIEW,
+        android.net.Uri.parse("https://play.google.com/store/apps/details?id=$HEALTH_CONNECT_PACKAGE")
+    ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+    try {
+        context.startActivity(market)
+    } catch (_: android.content.ActivityNotFoundException) {
+        runCatching { context.startActivity(web) }
     }
 }
 

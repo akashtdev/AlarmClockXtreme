@@ -3,21 +3,20 @@ package com.sysadmindoc.alarmclock.ui.theme
 import androidx.compose.ui.graphics.Color
 
 // ─── Primary palette ────────────────────────────────────────────────────────
-// A cooler, more sophisticated blue. Sharp on AMOLED, crisp on IPS, never
-// neon. Tightened against the surface ladder below so primary type sits
-// confidently without glowing.
-val BluePrimary = Color(0xFF6FB7FF)
-val BlueLight = Color(0xFF9BD0FF)
-val BlueDark = Color(0xFF1F4E80)
+// Modelled on the iOS dark-mode system blue (accessible variant), so the
+// fallback accent clears AA as text on cards.
+val BluePrimary = Color(0xFF409CFF)
+val BlueLight = Color(0xFF70B7FF)
+val BlueDark = Color(0xFF0A3A75)
 
 // ─── Surface ladder ─────────────────────────────────────────────────────────
-// A deliberate four-step ladder (no more drift). Each step adds ~6 luminance
-// over the previous so backgrounds, sheets, cards, and chips stack
-// predictably even with translucent overlays.
-val SurfaceDark = Color(0xFF070B11)    // App background — deepest
-val SurfaceMedium = Color(0xFF0F1721)  // Sheets / sticky regions
-val SurfaceCard = Color(0xFF15202E)    // Card surfaces
-val SurfaceLight = Color(0xFF1B2737)   // Elevated chips / hover wash
+// Neutral greys after the iOS "inset grouped" dark palette: a near-black page,
+// grouped cards one step up, and controls nested in a card one step above
+// that. No blue tint, so the accent is the only colour on screen.
+val SurfaceDark = Color(0xFF0A0A0C)    // App background (systemBackground)
+val SurfaceMedium = Color(0xFF151517)  // Sheets, tab bar, sticky regions
+val SurfaceCard = Color(0xFF1C1C1E)    // Grouped cards (secondarySystemGroupedBackground)
+val SurfaceLight = Color(0xFF2C2C2E)   // Fields, chips, tiles inside a card
 // Tiles nested inside a card. Any SurfaceCard fill there, at any alpha,
 // paints the card's own color and the tile vanishes.
 val SurfaceInset = SurfaceLight
@@ -27,39 +26,40 @@ val SurfaceInset = SurfaceLight
 // which fought the radial accent — now it's a single deep wash that lets the
 // primary radial breathe.
 val HeaderTop = Color(0xFF1F5FA0)
-val HeaderBottom = Color(0xFF080D14)
+val HeaderBottom = SurfaceDark
 
 // ─── Text ───────────────────────────────────────────────────────────────────
 // TextPrimary stays just shy of pure white to soften AMOLED bloom. Secondary
 // nudges cooler so the muted line-height between title and body reads cleanly
 // in the dark surfaces.
-val TextPrimary = Color(0xFFF1F5FB)
-val TextSecondary = Color(0xFFA9BED8)
+val TextPrimary = Color(0xFFF5F5F7)
+val TextSecondary = Color(0xFFAEAEB2)
 // Muted helper/caption text. Brightened from the old 0xFF6A819F so it clears
 // WCAG AA (>=4.5:1) for body copy on the elevated surfaces it actually renders
 // on — card bodies (SurfaceCard) and chips/tiles/inputs (SurfaceLight), where
 // the old value measured 4.11:1 and 3.77:1. Still a clear step below
 // TextSecondary, preserving the title/body/caption hierarchy.
-val TextMuted = Color(0xFF7E93AE)
+// Neutral now; measures about 4.8:1 on SurfaceLight and 5.8:1 on SurfaceCard.
+val TextMuted = Color(0xFF98989F)
 
 // ─── Semantic accents ───────────────────────────────────────────────────────
 val AccentBlue = BluePrimary
-val AccentRed = Color(0xFFFF7E7A)
-val SnoozeYellow = Color(0xFFF5C96B)
-val DismissGreen = Color(0xFF63D7AE)
+val AccentRed = Color(0xFFFF6961)
+val SnoozeYellow = Color(0xFFFFD60A)
+val DismissGreen = Color(0xFF30D158)
 // Severe weather banner fill (tornado warnings). Deep enough that TextPrimary
 // reads on it at about 5.8:1.
 val SevereAlertRed = Color(0xFFB7271A)
 
 // ─── Toggle colors ──────────────────────────────────────────────────────────
 val ToggleOn = AccentBlue
-val ToggleOff = Color(0xFF44566D)
-val ToggleTrackOff = Color(0xFF22303F)
+val ToggleOff = Color(0xFFF2F2F7)      // iOS-style white thumb
+val ToggleTrackOff = Color(0xFF39393D)
 
 // ─── Border / overlay tokens ────────────────────────────────────────────────
 // Two stroke weights and one hover wash, used everywhere. Keeping them in
 // one place stops cards, chips, and inputs from drifting apart over time.
-val BorderSubtle = Color(0x1FFFFFFF)   // 12% white — default card stroke
+val BorderSubtle = Color(0x1AFFFFFF)   // 10% white — hairline separators
 val BorderStrong = Color(0x33FFFFFF)   // 20% white — focused / selected
 val OverlayHover = Color(0x0FFFFFFF)   // 6% white — hover / pressed wash
 

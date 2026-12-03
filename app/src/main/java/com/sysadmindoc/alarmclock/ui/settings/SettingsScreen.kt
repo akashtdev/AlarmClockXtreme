@@ -114,6 +114,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -264,6 +265,8 @@ fun SettingsScreen(
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
             if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
                 viewModel.refreshWakeReadiness()
+                // Picks up a Health Connect update or grant made outside the app.
+                viewModel.refreshHealthConnectSleep()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -1326,8 +1329,18 @@ internal fun SettingsGroup(
     description: String? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (title != null) AppSectionTitle(title = title)
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        // iOS grouped-list section header: small, muted, inset to the row text.
+        if (title != null) {
+            Text(
+                text = title,
+                color = TextMuted,
+                style = MaterialTheme.typography.labelMedium,
+                modifier = Modifier
+                    .padding(start = SettingsGroupInset, end = SettingsGroupInset, top = 8.dp)
+                    .semantics { heading() }
+            )
+        }
         AppSurfaceCard(
             contentPadding = androidx.compose.foundation.layout.PaddingValues(
                 horizontal = SettingsGroupInset,

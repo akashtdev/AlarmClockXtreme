@@ -1055,6 +1055,10 @@
     <string name="settings_health_fdroid_permission">No Health Connect permissions are requested on F-Droid.</string>
     <string name="settings_health_sdk_available">Available on this device</string>
     <string name="settings_health_update_needed">Update needed</string>
+    <string name="settings_health_update_action">Update Health Connect</string>
+    <string name="health_rationale_title">How sleep data is used</string>
+    <string name="health_rationale_body">Alarm Clock Xtreme reads only your sleep sessions from Health Connect, and only after you turn on \"Read recent sleep sessions\" in Settings. It uses them to show how long you slept beside your alarm history on the Bedtime and Stats screens. Sleep data stays on this device: it is never uploaded, shared or sold, and the app never writes to Health Connect. You can remove access at any time in Health Connect.</string>
+    <string name="health_rationale_done">Done</string>
     <string name="settings_health_unavailable">Unavailable</string>
     <string name="settings_health_not_included">Not included</string>
     <string name="settings_health_permission_granted">Sleep data access granted</string>
