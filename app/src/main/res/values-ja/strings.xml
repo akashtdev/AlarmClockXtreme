@@ -2487,4 +2487,42 @@
         <item>カレンダーの予定のタイトルに指定した言葉（#holiday など）が入っている日は、アラームをスキップできます。</item>
         <item>日本語に対応しました。DIRIGERA ハブにつないだ IKEA のライトでもサンライズが使えます。</item>
     </string-array>
+    <!-- App block after dismiss -->
+    <string name="alarm_edit_app_block">起床後のアプリブロック</string>
+    <string name="alarm_edit_section_app_block_description">このアラームを止めると、選んだアプリが一定時間ブロックされます。朝をスクロールから始めないために。</string>
+    <string name="alarm_edit_app_block_toggle">停止後にアプリをブロック</string>
+    <string name="alarm_edit_app_block_apps">アプリ</string>
+    <string name="alarm_edit_app_block_choose">選択</string>
+    <plurals name="alarm_edit_app_block_app_count"><item quantity="other">%1$d 個のアプリ</item></plurals>
+    <string name="alarm_edit_app_block_duration">ブロック時間</string>
+    <string name="alarm_edit_app_block_permission">ブロックの権限</string>
+    <string name="alarm_edit_app_block_uninstall">アンインストール保護</string>
+    <string name="alarm_edit_app_block_on">オン</string>
+    <string name="alarm_edit_app_block_turn_on">オンにする</string>
+    <string name="alarm_edit_app_block_rules_hint">電話と緊急通報はブロックされません。ブロックは最長 4 時間で、途中で解除することはできません。端末を再起動しても終わりません。</string>
+    <string name="alarm_edit_app_block_restricted_hint">Play ストア以外からインストールしましたか？スイッチがグレー表示の場合は、このアプリの「アプリ情報」を開き、⋮ から「制限付き設定を許可」を選んでください。</string>
+    <string name="alarm_edit_app_block_needs_permission">ブロックの権限をオンにしないと、アプリは実際にはブロックされません。</string>
+    <plurals name="alarm_edit_app_block_running"><item quantity="other">現在ブロック中です。残り %1$d 分。</item></plurals>
+    <string name="alarm_edit_app_block_disclosure_title">アプリのブロックを許可</string>
+    <string name="alarm_edit_app_block_disclosure_body">アプリをブロックするために、AlarmClockXtreme は Android のユーザー補助サービスを使います。開いているアプリを確認し、ブロック中は設定画面とアンインストール画面の文字を読み取って、このアプリに関する画面かどうかを判断します。ブロック中でなければ何もしません。読み取った内容は保存も送信もされません。\n\n次の画面で「AlarmClockXtreme app blocker」を探してオンにしてください。</string>
+    <string name="alarm_edit_app_block_disclosure_continue">続ける</string>
+    <string name="alarm_edit_app_block_not_now">後で</string>
+    <string name="alarm_edit_app_block_picker_title">ブロックするアプリ</string>
+    <string name="alarm_edit_app_block_search">アプリを検索</string>
+    <string name="alarm_edit_app_block_done">完了</string>
+    <string name="alarm_edit_app_block_loading">アプリを読み込み中…</string>
+    <string name="alarm_edit_feature_app_block">アプリブロック</string>
+    <string name="app_block_admin_explanation">アプリのブロック中に AlarmClockXtreme がアンインストールされるのを防ぎます。それ以外に端末を操作する権限は求めません。</string>
+    <string name="app_block_admin_label">AlarmClockXtreme のアンインストール保護</string>
+    <string name="app_block_admin_disable_warning">これをオフにすると、アプリのブロック中でも AlarmClockXtreme をアンインストールできるようになります。</string>
+    <string name="app_block_service_label">AlarmClockXtreme app blocker</string>
+    <string name="app_block_accessibility_description">アラームを止めた後、選んだアプリを一定時間ブロックします。ブロック中は、このアプリの設定画面とアンインストール画面も覆います。開いているアプリを確認し、画面上の文字はそれらの画面でのみ読み取ります。何も保存・送信されません。</string>
+    <string name="app_block_channel_name">アプリのブロック</string>
+    <string name="app_block_notification_title">アラーム後のアプリブロック中</string>
+    <plurals name="app_block_notification_text"><item quantity="other">%1$d 個のアプリをブロック中</item></plurals>
+    <string name="app_block_notification_not_enforced">アラームの設定でブロックの権限をオンにすると有効になります。</string>
+    <string name="app_block_overlay_title">%1$s はブロックされています</string>
+    <string name="app_block_overlay_guard_title">アプリのブロック中はロックされています</string>
+    <plurals name="app_block_overlay_body"><item quantity="other">アラーム後のブロック中です。残り %1$d 分。</item></plurals>
+    <string name="app_block_overlay_close">閉じる</string>
 </resources>

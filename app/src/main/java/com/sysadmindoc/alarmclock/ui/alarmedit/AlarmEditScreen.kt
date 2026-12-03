@@ -128,6 +128,7 @@ internal enum class AlarmEditorSection(
     SUNRISE(AlarmEditorPage.WAKE, R.string.alarm_edit_sunrise, R.string.alarm_edit_section_sunrise_description),
     GUARDIAN(AlarmEditorPage.INTEGRATIONS, R.string.alarm_edit_guardian, R.string.alarm_edit_section_guardian_description),
     ROUTINE(AlarmEditorPage.WAKE, R.string.alarm_edit_morning_routine, R.string.alarm_edit_section_routine_description),
+    APP_BLOCK(AlarmEditorPage.WAKE, R.string.alarm_edit_app_block, R.string.alarm_edit_section_app_block_description),
     ADVANCED(AlarmEditorPage.ADVANCED, R.string.alarm_edit_advanced, R.string.alarm_edit_section_advanced_description)
 }
 

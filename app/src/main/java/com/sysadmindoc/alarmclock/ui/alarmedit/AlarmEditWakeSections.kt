@@ -314,4 +314,9 @@ internal fun LazyListScope.alarmEditWakeSections(
             tone = HintTone.Neutral
         )
     }
+
+    // Block chosen apps for a set time once this alarm is dismissed.
+    SettingsSection(editorPage, AlarmEditorSection.APP_BLOCK) {
+        AppBlockSectionContent(state = state, viewModel = viewModel)
+    }
 }

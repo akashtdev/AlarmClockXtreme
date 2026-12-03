@@ -104,6 +104,7 @@ class AlarmEditDraftTest {
             AlarmEditorSection.RADIO to AlarmEditorPage.SOUND,
             AlarmEditorSection.GUARDIAN to AlarmEditorPage.INTEGRATIONS,
             AlarmEditorSection.ROUTINE to AlarmEditorPage.WAKE,
+            AlarmEditorSection.APP_BLOCK to AlarmEditorPage.WAKE,
             AlarmEditorSection.ADVANCED to AlarmEditorPage.ADVANCED
         )
 

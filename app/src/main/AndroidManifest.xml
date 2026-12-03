@@ -108,6 +108,11 @@
              on Android 11+ (without this, the Spotify ringtone path silently
              falls through to the default ringtone even when Spotify is installed). -->
         <package android:name="com.spotify.music" />
+        <!-- App block picker: lists the apps that appear in the launcher. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
     </queries>
 
     <application
@@ -446,6 +451,35 @@
              ACTION_POWER_DISCONNECTED are not exempt implicit broadcasts, so
              a manifest intent-filter is never delivered on API 26+; the
              receiver is context-registered in AlarmClockApp instead. -->
+
+        <!-- App block after dismiss: covers the apps an alarm blocks, and
+             during a block the screens that would switch it off. -->
+        <service
+            android:name=".blocking.AppBlockAccessibilityService"
+            android:exported="true"
+            android:label="@string/app_block_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/app_block_accessibility_service" />
+        </service>
+
+        <!-- Uninstall protection for app blocks. Asks for no policies. -->
+        <receiver
+            android:name=".blocking.AppBlockDeviceAdminReceiver"
+            android:exported="true"
+            android:label="@string/app_block_admin_label"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/app_block_device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
 
     </application>
 

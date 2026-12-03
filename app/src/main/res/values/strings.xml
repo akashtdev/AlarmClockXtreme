@@ -2590,4 +2590,42 @@
         <item>An alarm can skip any day with a calendar event whose title has a word you pick, like #holiday.</item>
         <item>Japanese translation, plus sunrise lighting for IKEA lights on a DIRIGERA hub.</item>
     </string-array>
+    <!-- App block after dismiss -->
+    <string name="alarm_edit_app_block">Block apps after waking</string>
+    <string name="alarm_edit_section_app_block_description">When you dismiss this alarm, the apps you choose are blocked for a set time, so the day doesn’t start with scrolling.</string>
+    <string name="alarm_edit_app_block_toggle">Block apps after dismiss</string>
+    <string name="alarm_edit_app_block_apps">Apps</string>
+    <string name="alarm_edit_app_block_choose">Choose</string>
+    <plurals name="alarm_edit_app_block_app_count"><item quantity="one">%1$d app</item><item quantity="other">%1$d apps</item></plurals>
+    <string name="alarm_edit_app_block_duration">Blocked for</string>
+    <string name="alarm_edit_app_block_permission">Blocking permission</string>
+    <string name="alarm_edit_app_block_uninstall">Uninstall protection</string>
+    <string name="alarm_edit_app_block_on">On</string>
+    <string name="alarm_edit_app_block_turn_on">Turn on</string>
+    <string name="alarm_edit_app_block_rules_hint">Phone and emergency calls are never blocked. A block lasts at most 4 hours and can’t be ended early. Restarting the phone doesn’t end it.</string>
+    <string name="alarm_edit_app_block_restricted_hint">Installed outside the Play Store? If Android greys out the switch, open App info for this app, tap ⋮ and choose Allow restricted settings first.</string>
+    <string name="alarm_edit_app_block_needs_permission">Turn on the blocking permission, or the apps won’t actually be blocked.</string>
+    <plurals name="alarm_edit_app_block_running"><item quantity="one">A block is running now: %1$d minute left.</item><item quantity="other">A block is running now: %1$d minutes left.</item></plurals>
+    <string name="alarm_edit_app_block_disclosure_title">Allow app blocking</string>
+    <string name="alarm_edit_app_block_disclosure_body">To block apps, AlarmClockXtreme uses Android’s Accessibility service. It checks which app is open, and while a block is running it reads the text on Settings and uninstall screens to see whether they’re about this app. It does nothing when no block is running. Nothing it sees is saved or sent anywhere.\n\nOn the next screen, find AlarmClockXtreme app blocker and turn it on.</string>
+    <string name="alarm_edit_app_block_disclosure_continue">Continue</string>
+    <string name="alarm_edit_app_block_not_now">Not now</string>
+    <string name="alarm_edit_app_block_picker_title">Apps to block</string>
+    <string name="alarm_edit_app_block_search">Search apps</string>
+    <string name="alarm_edit_app_block_done">Done</string>
+    <string name="alarm_edit_app_block_loading">Loading apps…</string>
+    <string name="alarm_edit_feature_app_block">App block</string>
+    <string name="app_block_admin_explanation">Stops AlarmClockXtreme being uninstalled while an app block is running. It asks for no other control over your phone.</string>
+    <string name="app_block_admin_label">AlarmClockXtreme uninstall protection</string>
+    <string name="app_block_admin_disable_warning">Turning this off lets AlarmClockXtreme be uninstalled during an app block.</string>
+    <string name="app_block_service_label">AlarmClockXtreme app blocker</string>
+    <string name="app_block_accessibility_description">Blocks the apps you chose for a set time after you dismiss an alarm. While a block runs it also covers the Settings and uninstall screens for this app. It checks which app is open, and reads on-screen text only on those screens. Nothing is saved or sent anywhere.</string>
+    <string name="app_block_channel_name">App blocks</string>
+    <string name="app_block_notification_title">Apps blocked after your alarm</string>
+    <plurals name="app_block_notification_text"><item quantity="one">%1$d app blocked</item><item quantity="other">%1$d apps blocked</item></plurals>
+    <string name="app_block_notification_not_enforced">Turn on the blocking permission in the alarm’s settings to enforce it.</string>
+    <string name="app_block_overlay_title">%1$s is blocked</string>
+    <string name="app_block_overlay_guard_title">Locked during an app block</string>
+    <plurals name="app_block_overlay_body"><item quantity="one">Blocked after your alarm. %1$d minute left.</item><item quantity="other">Blocked after your alarm. %1$d minutes left.</item></plurals>
+    <string name="app_block_overlay_close">Close</string>
 </resources>

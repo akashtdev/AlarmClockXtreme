@@ -271,7 +271,9 @@ internal fun AlarmEditorCategoryOverview(
         stringResource(R.string.alarm_edit_feature_flash).takeIf { state.flashWake || state.flashlightStrobe },
         stringResource(R.string.alarm_edit_feature_sunrise).takeIf { state.sunriseSimulation },
         stringResource(R.string.alarm_edit_feature_announcement).takeIf { state.ttsEnabled },
-        stringResource(R.string.alarm_edit_feature_routine).takeIf { state.morningRoutine.isNotBlank() }
+        stringResource(R.string.alarm_edit_feature_routine).takeIf { state.morningRoutine.isNotBlank() },
+        stringResource(R.string.alarm_edit_feature_app_block)
+            .takeIf { state.appBlockEnabled && state.appBlockPackages.isNotEmpty() }
     )
     val integrationCount = listOf(
         state.spotifyUri.isNotBlank(),

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No policies: this admin exists only so Android refuses to uninstall the
+     app while it is active. It cannot lock, wipe or watch the device. -->
+<device-admin>
+    <uses-policies />
+</device-admin>

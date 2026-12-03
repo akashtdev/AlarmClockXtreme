@@ -2079,6 +2079,9 @@ class AlarmService : Service() {
                         testRun = testRun
                     )
                 }
+                if (!testRun) {
+                    com.sysadmindoc.alarmclock.blocking.AppBlockController.onAlarmDismissed(applicationContext, alarm.id)
+                }
                 clearAlarmRuntimeState(alarmId, testRun)
                 currentSnoozeCount = 0
                 currentAlarmId = -1
@@ -2217,6 +2220,12 @@ class AlarmService : Service() {
 
             // v1.15.1: Per-alarm dismiss action (AlarmKit pattern)
             outcomes.runDismissAction(testRun, alarm)
+
+            // Block the apps this alarm names for its set time. A test run
+            // must not lock anyone out of their phone.
+            if (!testRun) {
+                com.sysadmindoc.alarmclock.blocking.AppBlockController.onAlarmDismissed(applicationContext, alarm.id)
+            }
 
             // F11: TTS morning announcement
             if (AlarmPostDismissController.shouldSpeakMorningAnnouncement(alarm)) {

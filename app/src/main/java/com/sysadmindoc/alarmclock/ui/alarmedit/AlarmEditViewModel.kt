@@ -134,6 +134,10 @@ data class AlarmEditUiState(
     val skipCalendarTag: String = "",
     val challengeRepeatCount: Int = 1,
     val snoozeEnabled: Boolean = true,
+    // App block after dismiss. Kept in AppBlockStore, not the alarm row.
+    val appBlockEnabled: Boolean = false,
+    val appBlockMinutes: Int = com.sysadmindoc.alarmclock.blocking.AppBlockStore.DEFAULT_MINUTES,
+    val appBlockPackages: Set<String> = emptySet(),
     val forecastDates: List<ForecastEntry> = emptyList(),
     val hasUnsavedChanges: Boolean = false
 )
@@ -279,6 +283,12 @@ class AlarmEditViewModel @Inject constructor(
                         skipCalendarTag = alarm.skipCalendarTag,
                         challengeRepeatCount = alarm.challengeRepeatCount,
                         snoozeEnabled = alarm.snoozeEnabled
+                    )
+                    val appBlock = com.sysadmindoc.alarmclock.blocking.AppBlockStore.config(context, alarmId)
+                    _uiState.value = _uiState.value.copy(
+                        appBlockEnabled = appBlock.enabled,
+                        appBlockMinutes = appBlock.minutes,
+                        appBlockPackages = appBlock.packages
                     )
                     loadedDraft = _uiState.value
                 } else {
@@ -579,6 +589,20 @@ class AlarmEditViewModel @Inject constructor(
     fun updateWifiDismissSsid(ssid: String) { _uiState.value = _uiState.value.copy(wifiDismissSsid = ssid) }
     fun updateInternetRadioUrl(url: String) { _uiState.value = _uiState.value.copy(internetRadioUrl = url) }
     fun updateFlashlightStrobe(enabled: Boolean) { _uiState.value = _uiState.value.copy(flashlightStrobe = enabled) }
+    fun updateAppBlockEnabled(enabled: Boolean) {
+        _uiState.value = _uiState.value.copy(appBlockEnabled = enabled)
+    }
+
+    fun updateAppBlockMinutes(minutes: Int) {
+        _uiState.value = _uiState.value.copy(
+            appBlockMinutes = com.sysadmindoc.alarmclock.blocking.AppBlockStore.clampMinutes(minutes)
+        )
+    }
+
+    fun updateAppBlockPackages(packages: Set<String>) {
+        _uiState.value = _uiState.value.copy(appBlockPackages = packages)
+    }
+
     fun updateMorningRoutine(routine: String) { _uiState.value = _uiState.value.copy(morningRoutine = routine) }
     // v1.4.0 setters
     fun updateHardwareButtonAction(action: String) {
@@ -787,6 +811,15 @@ class AlarmEditViewModel @Inject constructor(
                 val savedId = repository.save(alarm)
                 val savedAlarm = alarm.copy(
                     id = if (s.isEditing) alarmId else savedId
+                )
+                com.sysadmindoc.alarmclock.blocking.AppBlockStore.saveConfig(
+                    context,
+                    savedAlarm.id,
+                    com.sysadmindoc.alarmclock.blocking.AppBlockConfig(
+                        enabled = s.appBlockEnabled,
+                        minutes = s.appBlockMinutes,
+                        packages = s.appBlockPackages
+                    )
                 )
                 if (savedAlarm.isEnabled) {
                     scheduler.schedule(savedAlarm)
