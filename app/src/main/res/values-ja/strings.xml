@@ -1354,7 +1354,6 @@
     <string name="alarm_list_group_all">すべて</string>
     <string name="alarm_list_quick_alarms">クイックアラーム</string>
     <string name="alarm_list_power_nap">パワーナップ</string>
-    <string name="alarm_edit_add">追加</string>
     <string name="alarm_list_nap_rings_at">%1$s に鳴ります</string>
     <string name="alarm_list_nap_start">%1$d分の仮眠を始める</string>
     <string name="alarm_list_edit">編集</string>
@@ -2521,8 +2520,12 @@
     <string name="app_block_notification_title">アラーム後のアプリブロック中</string>
     <plurals name="app_block_notification_text"><item quantity="other">%1$d 個のアプリをブロック中</item></plurals>
     <string name="app_block_notification_not_enforced">アラームの設定でブロックの権限をオンにすると有効になります。</string>
+    <string name="app_block_overlay_badge">アプリブロック中</string>
     <string name="app_block_overlay_title">%1$s はブロックされています</string>
     <string name="app_block_overlay_guard_title">アプリのブロック中はロックされています</string>
+    <string name="app_block_overlay_time_left">残り時間</string>
+    <string name="app_block_overlay_subtitle">アラームを止めた後のブロック中です。</string>
+    <string name="app_block_overlay_guard_subtitle">アプリのブロック中はこの画面を操作できません。</string>
     <plurals name="app_block_overlay_body"><item quantity="other">アラーム後のブロック中です。残り %1$d 分。</item></plurals>
-    <string name="app_block_overlay_close">閉じる</string>
+    <string name="app_block_overlay_close">ホームに戻る</string>
 </resources>

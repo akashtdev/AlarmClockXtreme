@@ -84,6 +84,8 @@ class BootReceiver : BroadcastReceiver() {
                     if (action == Intent.ACTION_BOOT_COMPLETED) {
                         runCatching { WakeConfirmReceiver.restorePending(appContext) }
                             .onFailure { Log.e("BootReceiver", "Failed to restore wake checks", it) }
+                        runCatching { com.sysadmindoc.alarmclock.blocking.AppBlockController.onBootCompleted(appContext) }
+                            .onFailure { Log.e("BootReceiver", "Failed to restore app block", it) }
                     }
                 }
 

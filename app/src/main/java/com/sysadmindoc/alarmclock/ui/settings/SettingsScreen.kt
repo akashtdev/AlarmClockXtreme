@@ -323,7 +323,7 @@ fun SettingsScreen(
         }
         ({
             viewModel.requestHealthConnectPermissions { permissions ->
-                launcher.launch(permissions)
+                runCatching { launcher.launch(permissions) }
             }
         })
     } else {

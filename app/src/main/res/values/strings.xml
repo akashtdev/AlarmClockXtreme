@@ -1410,7 +1410,6 @@
     <string name="alarm_list_group_all">All</string>
     <string name="alarm_list_quick_alarms">Quick alarms</string>
     <string name="alarm_list_power_nap">Power nap</string>
-    <string name="alarm_edit_add">Add</string>
     <string name="alarm_list_nap_rings_at">Rings at %1$s</string>
     <string name="alarm_list_nap_start">Start %1$d min nap</string>
     <string name="alarm_list_edit">Edit</string>
@@ -2624,8 +2623,12 @@
     <string name="app_block_notification_title">Apps blocked after your alarm</string>
     <plurals name="app_block_notification_text"><item quantity="one">%1$d app blocked</item><item quantity="other">%1$d apps blocked</item></plurals>
     <string name="app_block_notification_not_enforced">Turn on the blocking permission in the alarm’s settings to enforce it.</string>
+    <string name="app_block_overlay_badge">App block active</string>
     <string name="app_block_overlay_title">%1$s is blocked</string>
     <string name="app_block_overlay_guard_title">Locked during an app block</string>
+    <string name="app_block_overlay_time_left">Time remaining</string>
+    <string name="app_block_overlay_subtitle">Blocked after dismissing your alarm.</string>
+    <string name="app_block_overlay_guard_subtitle">This screen is locked while an app block is active.</string>
     <plurals name="app_block_overlay_body"><item quantity="one">Blocked after your alarm. %1$d minute left.</item><item quantity="other">Blocked after your alarm. %1$d minutes left.</item></plurals>
-    <string name="app_block_overlay_close">Close</string>
+    <string name="app_block_overlay_close">Back to Home</string>
 </resources>

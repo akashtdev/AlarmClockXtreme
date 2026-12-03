@@ -739,7 +739,7 @@ internal fun HealthConnectSection(
                 stringResource(R.string.settings_health_fdroid_permission)
             },
             onToggle = { enabled ->
-                if (enabled && isPlayFlavor && !summary.permissionGranted && onRequestPermissions != null) {
+                if (enabled && isPlayFlavor && summary.isAvailable && !summary.permissionGranted && onRequestPermissions != null) {
                     onRequestPermissions()
                 } else {
                     viewModel.updateHealthConnectEnabled(enabled)

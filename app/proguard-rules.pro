@@ -15,6 +15,8 @@
 # ===== BroadcastReceivers & Services (manifest-referenced) =====
 -keep class com.sysadmindoc.alarmclock.receiver.** { *; }
 -keep class com.sysadmindoc.alarmclock.service.** { *; }
+-keep class com.sysadmindoc.alarmclock.blocking.AppBlockAccessibilityService { *; }
+-keep class com.sysadmindoc.alarmclock.blocking.AppBlockDeviceAdminReceiver { *; }
 
 # ===== Direct Boot fallback path =====
 # These classes are the minimal pre-unlock alarm path. Keep them explicitly so

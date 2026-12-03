@@ -19,6 +19,12 @@ object AppBlockController {
         }
     }
 
+    /** Re-anchors any running block after reboot and restores its notification. */
+    fun onBootCompleted(context: Context) {
+        val block = AppBlockStore.checkpoint(context) ?: return
+        AppBlockNotifier.show(context, block, enforced = isAccessibilityEnabled(context))
+    }
+
     fun isAccessibilityEnabled(context: Context): Boolean {
         val expected = ComponentName(context, AppBlockAccessibilityService::class.java)
         val enabled = Settings.Secure.getString(

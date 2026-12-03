@@ -847,8 +847,7 @@ fun AppFilterChip(
     val pressed by interactionSource.collectIsPressedAsState()
     val pressScale by animateFloatAsState(
         targetValue = if (pressed && LocalMotionEnabled.current) 0.96f else 1f,
-        animationSpec = tween(durationMillis = 120, easing = FastOutSlowInEasing),
-        label = "filter-chip-press"
+        animationSpec = tween(durationMillis = 120, easing = FastOutSlowInEasing)
     )
     Surface(
         interactionSource = interactionSource,
