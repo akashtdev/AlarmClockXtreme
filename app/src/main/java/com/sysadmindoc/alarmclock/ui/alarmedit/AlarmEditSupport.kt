@@ -205,36 +205,26 @@ internal fun DaySelector(
     )
 
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 2.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         days.forEach { (day, label) ->
             val isSelected = day in selectedDays
             Surface(
                 modifier = Modifier
                     .weight(1f)
-                    .height(54.dp)
+                    .height(44.dp)
                     .selectable(
                         selected = isSelected,
                         role = Role.Checkbox,
                         onClick = { onToggleDay(day) }
                     ),
-                shape = RoundedCornerShape(12.dp),
+                shape = androidx.compose.foundation.shape.CircleShape,
                 color = if (isSelected) {
-                    MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
+                    MaterialTheme.colorScheme.primary
                 } else {
-                    SurfaceCard.copy(alpha = 0.86f)
-                },
-                border = BorderStroke(
-                    1.dp,
-                    if (isSelected) {
-                        MaterialTheme.colorScheme.primary.copy(alpha = 0.38f)
-                    } else {
-                        TextMuted.copy(alpha = 0.14f)
-                    }
-                )
+                    SurfaceLight
+                }
             ) {
                 Box(
                     modifier = Modifier.fillMaxSize(),
@@ -242,9 +232,10 @@ internal fun DaySelector(
                 ) {
                     Text(
                         text = label,
-                        color = if (isSelected) TextPrimary else TextSecondary,
-                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
-                        fontSize = 14.sp
+                        color = if (isSelected) MaterialTheme.colorScheme.onPrimary else TextSecondary,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 14.sp,
+                        maxLines = 1
                     )
                 }
             }
@@ -357,32 +348,24 @@ internal fun AlarmEditorCategoryOverview(
 
     Column(
         modifier = Modifier.padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        AppSectionTitle(
-            title = stringResource(R.string.alarm_edit_settings_title),
-            description = stringResource(R.string.alarm_edit_settings_description)
+        // Grouped-list header: small, muted, inset to the row text.
+        Text(
+            text = stringResource(R.string.alarm_edit_settings_title),
+            color = TextMuted,
+            style = MaterialTheme.typography.labelMedium,
+            modifier = Modifier.padding(horizontal = 16.dp)
         )
-        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-            val columns = alarmEditorCategoryColumns(maxWidth.value.toInt())
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                categories.chunked(columns).forEach { rowCategories ->
-                    Row(
-                        // Cards wrap their content now, so a multi-column row
-                        // has to equalise heights itself or a two-line summary
-                        // next to a one-line one leaves the shorter card short.
-                        modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        rowCategories.forEach { category ->
-                            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
-                                AlarmEditorCategoryCard(category, onSelect)
-                            }
-                        }
-                        repeat(columns - rowCategories.size) {
-                            Spacer(modifier = Modifier.weight(1f))
-                        }
-                    }
+        AppSurfaceCard(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp)) {
+            categories.forEachIndexed { index, category ->
+                AlarmEditorCategoryRow(category, onSelect)
+                if (index < categories.lastIndex) {
+                    HorizontalDivider(
+                        thickness = 0.5.dp,
+                        color = BorderSubtle,
+                        modifier = Modifier.padding(start = 44.dp)
+                    )
                 }
             }
         }
@@ -397,55 +380,60 @@ private data class AlarmEditorCategory(
 )
 
 @Composable
-private fun AlarmEditorCategoryCard(
+private fun AlarmEditorCategoryRow(
     category: AlarmEditorCategory,
     onSelect: (AlarmEditorPage) -> Unit
 ) {
-    AppSurfaceCard(
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .fillMaxHeight()
+            .heightIn(min = 56.dp)
             .semantics(mergeDescendants = true) {
                 contentDescription = "${category.title}. ${category.summary}"
             }
-            .clickable(role = Role.Button) { onSelect(category.page) },
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp)
+            .clickable(role = Role.Button) { onSelect(category.page) }
+            .padding(vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically
+        Box(
+            modifier = Modifier
+                .size(32.dp)
+                .background(
+                    MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
+                    RoundedCornerShape(8.dp)
+                ),
+            contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = category.icon,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(24.dp)
-            )
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Text(
-                    text = category.title,
-                    color = TextPrimary,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Text(
-                    text = category.summary,
-                    color = TextMuted,
-                    style = MaterialTheme.typography.bodySmall,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-            Icon(
-                imageVector = Icons.Default.ChevronRight,
-                contentDescription = null,
-                tint = TextMuted
+                modifier = Modifier.size(18.dp)
             )
         }
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(1.dp)
+        ) {
+            Text(
+                text = category.title,
+                color = TextPrimary,
+                style = MaterialTheme.typography.titleSmall
+            )
+            Text(
+                text = category.summary,
+                color = TextMuted,
+                style = MaterialTheme.typography.bodySmall,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        Icon(
+            imageVector = Icons.Default.ChevronRight,
+            contentDescription = null,
+            tint = TextMuted
+        )
     }
 }
 
@@ -467,15 +455,23 @@ internal fun SettingsSectionContent(
 ) {
     Column(
         modifier = Modifier.padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        AppSectionTitle(
-            title = stringResource(section.titleRes),
-            description = stringResource(section.descriptionRes)
+        Text(
+            text = stringResource(section.titleRes),
+            color = TextMuted,
+            style = MaterialTheme.typography.labelMedium,
+            modifier = Modifier.padding(horizontal = 16.dp)
         )
-        AppSurfaceCard(contentPadding = PaddingValues(horizontal = 18.dp, vertical = 18.dp)) {
+        AppSurfaceCard(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp)) {
             content()
         }
+        Text(
+            text = stringResource(section.descriptionRes),
+            color = TextMuted,
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(horizontal = 16.dp)
+        )
     }
 }
 
@@ -516,35 +512,28 @@ internal fun SettingsValueButton(
     modifier: Modifier = Modifier
 ) {
     val shape = RoundedCornerShape(12.dp)
-    Surface(
+    Row(
         modifier = modifier
             .clip(shape)
             .clickable(role = Role.Button, onClick = onClick)
-            .defaultMinSize(minHeight = 40.dp),
-        shape = shape,
-        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.18f))
+            .defaultMinSize(minHeight = 44.dp)
+            .padding(horizontal = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 11.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = label,
-                color = MaterialTheme.colorScheme.primary,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Icon(
-                imageVector = Icons.Default.ChevronRight,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(18.dp)
-            )
-        }
+        Text(
+            text = label,
+            color = TextSecondary,
+            style = MaterialTheme.typography.bodyLarge,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        Icon(
+            imageVector = Icons.Default.ChevronRight,
+            contentDescription = null,
+            tint = TextMuted,
+            modifier = Modifier.size(20.dp)
+        )
     }
 }
 

@@ -1410,6 +1410,9 @@
     <string name="alarm_list_group_all">All</string>
     <string name="alarm_list_quick_alarms">Quick alarms</string>
     <string name="alarm_list_power_nap">Power nap</string>
+    <string name="alarm_edit_add">Add</string>
+    <string name="alarm_list_nap_rings_at">Rings at %1$s</string>
+    <string name="alarm_list_nap_start">Start %1$d min nap</string>
     <string name="alarm_list_edit">Edit</string>
     <string name="alarm_list_skip_next">Skip next</string>
     <string name="alarm_list_select_visible">Select visible</string>

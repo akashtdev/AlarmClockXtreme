@@ -1354,6 +1354,9 @@
     <string name="alarm_list_group_all">すべて</string>
     <string name="alarm_list_quick_alarms">クイックアラーム</string>
     <string name="alarm_list_power_nap">パワーナップ</string>
+    <string name="alarm_edit_add">追加</string>
+    <string name="alarm_list_nap_rings_at">%1$s に鳴ります</string>
+    <string name="alarm_list_nap_start">%1$d分の仮眠を始める</string>
     <string name="alarm_list_edit">編集</string>
     <string name="alarm_list_skip_next">次をスキップ</string>
     <string name="alarm_list_select_visible">表示中を選択</string>

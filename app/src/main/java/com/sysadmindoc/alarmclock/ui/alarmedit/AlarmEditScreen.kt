@@ -465,48 +465,38 @@ fun AlarmEditScreen(
             val editorTitle = if (editorPage == AlarmEditorPage.OVERVIEW) {
                 stringResource(if (state.isEditing) R.string.edit_alarm else R.string.new_alarm)
             } else stringResource(editorPage.titleRes)
-            val editorSubtitle = if (editorPage == AlarmEditorPage.OVERVIEW) {
-                if (state.isEditing) {
-                    stringResource(R.string.alarm_edit_existing_subtitle)
-                } else {
-                    stringResource(R.string.alarm_edit_new_subtitle)
-                }
-            } else stringResource(editorPage.subtitleRes)
-            TopAppBar(
+            // Cancel / title / Save, like a system sheet: both decisions are
+            // always in the same two corners instead of a bar pinned to the
+            // bottom of the screen.
+            CenterAlignedTopAppBar(
                 title = {
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            text = editorTitle,
-                            color = TextPrimary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        // One line: the bar has a fixed height, so a second
-                        // line spilled over the content below it.
-                        Text(
-                            text = editorSubtitle,
-                            color = TextMuted,
-                            style = MaterialTheme.typography.bodySmall,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
+                    Text(
+                        text = editorTitle,
+                        color = TextPrimary,
+                        style = MaterialTheme.typography.titleMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 },
                 navigationIcon = {
-                    IconButton(onClick = requestNavigateBack, enabled = !state.isSaving) {
-                        Icon(
-                            imageVector = if (editorPage == AlarmEditorPage.OVERVIEW) {
-                                Icons.Default.Close
-                            } else {
-                                Icons.AutoMirrored.Filled.ArrowBack
-                            },
-                            contentDescription = if (editorPage == AlarmEditorPage.OVERVIEW) {
-                                stringResource(R.string.alarm_edit_cancel_accessibility)
-                            } else {
-                                stringResource(R.string.alarm_edit_back_overview_accessibility)
-                            },
-                            tint = TextPrimary
-                        )
+                    if (editorPage == AlarmEditorPage.OVERVIEW) {
+                        AppTextButton(
+                            onClick = requestNavigateBack,
+                            enabled = !state.isSaving
+                        ) {
+                            Text(
+                                text = stringResource(R.string.cancel),
+                                style = MaterialTheme.typography.bodyLarge
+                            )
+                        }
+                    } else {
+                        IconButton(onClick = requestNavigateBack, enabled = !state.isSaving) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(R.string.alarm_edit_back_overview_accessibility),
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                        }
                     }
                 },
                 actions = {
@@ -515,7 +505,25 @@ fun AlarmEditScreen(
                             Icon(
                                 imageVector = Icons.Default.PlayArrow,
                                 contentDescription = stringResource(R.string.alarm_test_now),
-                                tint = TextPrimary
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                    }
+                    AppTextButton(
+                        onClick = { viewModel.save(onNavigateBack) },
+                        enabled = !state.isSaving
+                    ) {
+                        if (state.isSaving) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(18.dp),
+                                strokeWidth = 2.dp,
+                                color = LocalContentColor.current
+                            )
+                        } else {
+                            Text(
+                                text = stringResource(if (state.isEditing) R.string.save else R.string.alarm_edit_add),
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = FontWeight.SemiBold
                             )
                         }
                     }
@@ -524,54 +532,6 @@ fun AlarmEditScreen(
                     containerColor = SurfaceDark
                 )
             )
-        },
-        bottomBar = {
-            Surface(
-                color = SurfaceDark.copy(alpha = 0.98f),
-                tonalElevation = 6.dp,
-                shadowElevation = 18.dp
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .navigationBarsPadding()
-                        .padding(horizontal = 16.dp, vertical = 14.dp)
-                ) {
-                    Button(
-                        onClick = { viewModel.save(onNavigateBack) },
-                        enabled = !state.isSaving,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(56.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                        shape = AppButtonShape
-                    ) {
-                        if (state.isSaving) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(20.dp),
-                                strokeWidth = 2.dp,
-                                color = LocalContentColor.current
-                            )
-                        } else {
-                            Icon(
-                                imageVector = Icons.Default.Check,
-                                contentDescription = null,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = when {
-                                state.isSaving -> stringResource(R.string.alarm_edit_saving)
-                                state.isEditing -> stringResource(R.string.alarm_edit_save_changes)
-                                else -> stringResource(R.string.alarm_edit_create)
-                            },
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
-            }
         }
     ) { padding ->
         LaunchedEffect(

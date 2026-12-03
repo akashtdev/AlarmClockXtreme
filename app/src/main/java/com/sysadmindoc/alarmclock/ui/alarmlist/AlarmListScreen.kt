@@ -54,6 +54,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AlarmAdd
+import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.BeachAccess
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ChevronRight
@@ -84,6 +85,8 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -387,6 +390,7 @@ fun AlarmListScreen(
                         vacationActive = state.vacationActive,
                         pausedUntilMillis = state.pausedUntilMillis,
                         onResumeAlarms = viewModel::resumeAlarms,
+                        onAddAlarm = onAddAlarm,
                         sortLabel = when (state.sortOrder) {
                             AlarmSortOrder.TIME -> stringResource(R.string.alarmlist_sort_by_time)
                             AlarmSortOrder.MANUAL -> stringResource(R.string.alarmlist_manual_order)
@@ -395,6 +399,15 @@ fun AlarmListScreen(
                         },
                         onCycleSort = viewModel::cycleSortOrder,
                     )
+                }
+
+                item {
+                    Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
+                        PowerNapCard(
+                            onStartNap = viewModel::createQuickAlarm,
+                            napDefaultMinutes = state.napDefaultMinutes
+                        )
+                    }
                 }
 
                 if (state.groups.any { it.isNotBlank() } || state.alarms.size > 3) {
@@ -705,10 +718,7 @@ fun AlarmListScreen(
 
                 item {
                     Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
-                        QuickAlarmRow(
-                            onQuickAlarm = viewModel::createQuickAlarm,
-                            napDefaultMinutes = state.napDefaultMinutes
-                        )
+                        QuickAlarmRow(onQuickAlarm = viewModel::createQuickAlarm)
                     }
                 }
                 if (youTubeAvailable) {
@@ -1089,6 +1099,7 @@ private fun AlarmHeader(
     vacationActive: Boolean,
     pausedUntilMillis: Long,
     onResumeAlarms: () -> Unit,
+    onAddAlarm: () -> Unit,
     sortLabel: String,
     onCycleSort: () -> Unit,
 ) {
@@ -1113,6 +1124,22 @@ private fun AlarmHeader(
                     Icons.AutoMirrored.Filled.Sort,
                     contentDescription = sortLabel,
                     tint = MaterialTheme.colorScheme.primary
+                )
+            }
+            // The primary action lives where the eye lands, top right, like the
+            // system Clock app, instead of at the bottom of a long list.
+            FilledIconButton(
+                onClick = onAddAlarm,
+                modifier = Modifier.size(44.dp),
+                colors = IconButtonDefaults.filledIconButtonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                )
+            ) {
+                Icon(
+                    Icons.Default.Add,
+                    contentDescription = stringResource(R.string.new_alarm),
+                    modifier = Modifier.size(24.dp)
                 )
             }
         },
@@ -1233,12 +1260,95 @@ private fun AlarmReorderHandle(
 // Chips wrap instead of scrolling: a scrolled row cut the last chip in half
 // at the card edge, which read as clipped rather than scrollable.
 @OptIn(ExperimentalLayoutApi::class)
+/**
+ * One tap to a power nap. The length is picked first and the default is already
+ * selected, so the common case is a single press on the big button; the time it
+ * will ring is spelled out so nobody has to do the sum while falling asleep.
+ */
+@Composable
+private fun PowerNapCard(
+    onStartNap: (Int) -> Unit,
+    napDefaultMinutes: Int
+) {
+    val defaultMinutes = if (napDefaultMinutes > 0) napDefaultMinutes else 20
+    // Always offer the user's own default, even when it is not a stock length.
+    val napOptions = (listOf(10, 15, 20, 30, 45, 90) + defaultMinutes).distinct().sorted()
+    var selected by remember(defaultMinutes) { mutableStateOf(defaultMinutes) }
+    val ringsAt = java.time.LocalTime.now()
+        .plusMinutes(selected.toLong())
+        .format(java.time.format.DateTimeFormatter.ofLocalizedTime(java.time.format.FormatStyle.SHORT))
+
+    AppSurfaceCard(contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp)) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .background(
+                        MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
+                        RoundedCornerShape(12.dp)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Bedtime,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                Text(
+                    text = stringResource(R.string.alarm_list_power_nap),
+                    color = TextPrimary,
+                    style = MaterialTheme.typography.titleMedium
+                )
+                Text(
+                    text = stringResource(R.string.alarm_list_nap_rings_at, ringsAt),
+                    color = TextMuted,
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            napOptions.forEach { minutes ->
+                AppFilterChip(
+                    label = stringResource(R.string.alarmlist_min, minutes),
+                    selected = minutes == selected,
+                    onClick = { selected = minutes }
+                )
+            }
+        }
+        Button(
+            onClick = { onStartNap(selected) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(50.dp),
+            shape = AppButtonShape
+        ) {
+            Icon(Icons.Default.Bedtime, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = stringResource(R.string.alarm_list_nap_start, selected),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold
+            )
+        }
+    }
+}
+
 @Composable
 private fun QuickAlarmRow(
-    onQuickAlarm: (Int) -> Unit,
-    napDefaultMinutes: Int = 20
+    onQuickAlarm: (Int) -> Unit
 ) {
-    AppSurfaceCard(contentPadding = androidx.compose.foundation.layout.PaddingValues(14.dp)) {
+    AppSurfaceCard(contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp)) {
         AppSectionTitle(
             title = stringResource(R.string.alarm_list_quick_alarms)
         )
@@ -1257,44 +1367,6 @@ private fun QuickAlarmRow(
                     label = label,
                     selected = false,
                     accessibilityLabel = stringResource(R.string.alarm_list_quick_alarm_for, label),
-                    onClick = { onQuickAlarm(minutes) },
-                )
-            }
-        }
-        // v1.4.0 nap row, v1.5.0 pre-selects the user's default.
-        HorizontalDivider(
-            modifier = Modifier.padding(vertical = 8.dp),
-            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f)
-        )
-        Text(
-            text = stringResource(R.string.alarm_list_power_nap),
-            color = TextSecondary,
-            style = MaterialTheme.typography.labelLarge,
-            modifier = Modifier.padding(bottom = 4.dp)
-        )
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            // Always include the user's default nap length, even if it's not
-            // one of the standard chip values, so the setting is honored here.
-            val napOptions = (listOf(15, 20, 25, 45, 90) + napDefaultMinutes)
-                .filter { it > 0 }
-                .distinct()
-                .sorted()
-            napOptions.forEach { minutes ->
-                val isDefault = minutes == napDefaultMinutes
-                AppFilterChip(
-                    label = stringResource(R.string.alarmlist_min, minutes),
-                    selected = isDefault,
-                    leadingIcon = if (isDefault) Icons.Default.CheckCircle else null,
-                    selectionSemantics = false,
-                    accessibilityLabel = if (isDefault) {
-                        stringResource(R.string.alarmlist_set_power_nap_default, minutes)
-                    } else {
-                        stringResource(R.string.alarmlist_set_power_nap, minutes)
-                    },
                     onClick = { onQuickAlarm(minutes) },
                 )
             }

@@ -91,14 +91,8 @@ internal fun LazyListScope.alarmEditOverviewSections(
     AppSurfaceCard(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 16.dp),
-        highlighted = true
+            .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
-        AppSectionTitle(
-            title = stringResource(R.string.alarm_edit_preview_title),
-            description = stringResource(R.string.alarm_edit_preview_description)
-        )
-
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -165,24 +159,12 @@ internal fun LazyListScope.alarmEditOverviewSections(
             onToggleDay = viewModel::toggleDay
         )
 
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            AppStatusChip(
-                label = state.repeatDays.toAlarmRepeatSummary(),
-                color = MaterialTheme.colorScheme.primary
-            )
-            AppStatusChip(
-                label = state.challengeSummary(),
-                color = if (state.challengeType == "NONE" && state.challengeChain.isBlank()) TextMuted else SnoozeYellow
-            )
-            AppStatusChip(
-                label = state.soundSummary(),
-                color = DismissGreen
-            )
-        }
+        Text(
+            text = state.repeatDays.toAlarmRepeatSummary(),
+            color = TextMuted,
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.align(Alignment.CenterHorizontally)
+        )
     }
     }
     }
