@@ -687,29 +687,19 @@ fun AlarmListScreen(
                             }
                         }
                         item {
-                            Row(
+                            Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = 16.dp, vertical = 4.dp),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    .padding(horizontal = 16.dp, vertical = 2.dp),
+                                contentAlignment = Alignment.Center
                             ) {
                                 AppTextButton(
                                     onClick = { showTemplates = true },
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(stringResource(R.string.alarm_list_templates))
-                                }
-                                // New alarm is the main action here, so it gets the filled style.
-                                Button(
-                                    onClick = onAddAlarm,
-                                    modifier = Modifier.weight(1f),
-                                    shape = AppButtonShape
-                                ) {
-                                    Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text(stringResource(R.string.new_alarm))
                                 }
                             }
                         }
