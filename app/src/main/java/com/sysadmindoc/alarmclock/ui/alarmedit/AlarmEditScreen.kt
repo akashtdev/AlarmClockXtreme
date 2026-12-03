@@ -664,14 +664,46 @@ fun AlarmEditScreen(
                 }
             },
             title = {
+                val context = LocalContext.current
+                val ringCalculator = remember { NextAlarmCalculator() }
+                val previewTime = if (useTimeNumpad) {
+                    numpadTime
+                } else {
+                    AlarmNumpadTime(timePickerState.hour, timePickerState.minute)
+                }
+                val ringsInLabel = remember(previewTime, state.repeatDays) {
+                    previewTime?.let { chosen ->
+                        val nextMillis = ringCalculator.calculate(
+                            Alarm(
+                                hour = chosen.hour,
+                                minute = chosen.minute,
+                                repeatDays = state.repeatDays
+                            )
+                        )
+                        ringCalculator.formatRemaining(context, nextMillis)
+                    }
+                }
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    AppStatusChip(
-                        label = stringResource(
-                            if (state.is24HourFormat) R.string.alarm_edit_24_hour else R.string.alarm_edit_12_hour
-                        ),
-                        icon = Icons.Default.Schedule,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        AppStatusChip(
+                            label = stringResource(
+                                if (state.is24HourFormat) R.string.alarm_edit_24_hour else R.string.alarm_edit_12_hour
+                            ),
+                            icon = Icons.Default.Schedule,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        if (ringsInLabel != null) {
+                            Text(
+                                text = stringResource(R.string.alarm_edit_rings_in, ringsInLabel),
+                                color = MaterialTheme.colorScheme.primary,
+                                style = MaterialTheme.typography.labelLarge
+                            )
+                        }
+                    }
                     Text(
                         stringResource(R.string.alarm_edit_choose_time),
                         color = TextPrimary,

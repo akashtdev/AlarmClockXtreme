@@ -2528,4 +2528,5 @@
     <string name="app_block_overlay_guard_subtitle">アプリのブロック中はこの画面を操作できません。</string>
     <plurals name="app_block_overlay_body"><item quantity="other">アラーム後のブロック中です。残り %1$d 分。</item></plurals>
     <string name="app_block_overlay_close">ホームに戻る</string>
+    <string name="alarmlist_more_options">その他のオプション</string>
 </resources>

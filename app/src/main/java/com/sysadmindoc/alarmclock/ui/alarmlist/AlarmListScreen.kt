@@ -36,6 +36,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.ui.draw.clip
@@ -85,10 +86,9 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -346,7 +346,22 @@ fun AlarmListScreen(
         // inset. Without this, both scaffolds compete for the same insets and
         // the alarm list stops well short of the floating nav.
         contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-        snackbarHost = { SnackbarHost(snackbarHostState) }
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        floatingActionButton = {
+            if (!state.isSelectionMode) {
+                FloatingActionButton(
+                    onClick = onAddAlarm,
+                    shape = CircleShape,
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                ) {
+                    Icon(
+                        Icons.Default.Add,
+                        contentDescription = stringResource(R.string.new_alarm)
+                    )
+                }
+            }
+        }
     ) { padding ->
         Column(
             modifier = Modifier
@@ -390,7 +405,6 @@ fun AlarmListScreen(
                         vacationActive = state.vacationActive,
                         pausedUntilMillis = state.pausedUntilMillis,
                         onResumeAlarms = viewModel::resumeAlarms,
-                        onAddAlarm = onAddAlarm,
                         sortLabel = when (state.sortOrder) {
                             AlarmSortOrder.TIME -> stringResource(R.string.alarmlist_sort_by_time)
                             AlarmSortOrder.MANUAL -> stringResource(R.string.alarmlist_manual_order)
@@ -398,6 +412,8 @@ fun AlarmListScreen(
                             AlarmSortOrder.ENABLED_FIRST -> stringResource(R.string.alarmlist_active_first)
                         },
                         onCycleSort = viewModel::cycleSortOrder,
+                        onOpenTemplates = { showTemplates = true },
+                        onOpenYouTube = if (youTubeAvailable) ({ showYouTubeDialog = true }) else null
                     )
                 }
 
@@ -686,23 +702,6 @@ fun AlarmListScreen(
                                 }
                             }
                         }
-                        item {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 16.dp, vertical = 2.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                AppTextButton(
-                                    onClick = { showTemplates = true },
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text(stringResource(R.string.alarm_list_templates))
-                                }
-                            }
-                        }
                     }
                 }
 
@@ -711,17 +710,9 @@ fun AlarmListScreen(
                         QuickAlarmRow(onQuickAlarm = viewModel::createQuickAlarm)
                     }
                 }
-                if (youTubeAvailable) {
-                    item {
-                        YouTubeDownloadCard(
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-                            onClick = { showYouTubeDialog = true }
-                        )
-                    }
-                }
                 }
 
-                val alarmListPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 24.dp)
+                val alarmListPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 88.dp)
                 if (useTwoPane) {
                     Row(
                         modifier = Modifier.fillMaxSize(),
@@ -1089,10 +1080,12 @@ private fun AlarmHeader(
     vacationActive: Boolean,
     pausedUntilMillis: Long,
     onResumeAlarms: () -> Unit,
-    onAddAlarm: () -> Unit,
     sortLabel: String,
     onCycleSort: () -> Unit,
+    onOpenTemplates: () -> Unit,
+    onOpenYouTube: (() -> Unit)?
 ) {
+    var showOverflowMenu by remember { mutableStateOf(false) }
     val pausedUntilLabel = pausedUntilMillis
         .takeIf { it > 0L }
         ?.let { millis ->
@@ -1116,21 +1109,37 @@ private fun AlarmHeader(
                     tint = MaterialTheme.colorScheme.primary
                 )
             }
-            // The primary action lives where the eye lands, top right, like the
-            // system Clock app, instead of at the bottom of a long list.
-            FilledIconButton(
-                onClick = onAddAlarm,
-                modifier = Modifier.size(44.dp),
-                colors = IconButtonDefaults.filledIconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary
-                )
-            ) {
-                Icon(
-                    Icons.Default.Add,
-                    contentDescription = stringResource(R.string.new_alarm),
-                    modifier = Modifier.size(24.dp)
-                )
+            Box {
+                IconButton(onClick = { showOverflowMenu = true }) {
+                    Icon(
+                        Icons.Default.MoreVert,
+                        contentDescription = stringResource(R.string.alarmlist_more_options),
+                        tint = TextSecondary
+                    )
+                }
+                DropdownMenu(
+                    expanded = showOverflowMenu,
+                    onDismissRequest = { showOverflowMenu = false }
+                ) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.alarm_list_templates)) },
+                        leadingIcon = { Icon(Icons.Default.ContentCopy, contentDescription = null) },
+                        onClick = {
+                            showOverflowMenu = false
+                            onOpenTemplates()
+                        }
+                    )
+                    if (onOpenYouTube != null) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.alarm_list_alarm_sounds)) },
+                            leadingIcon = { Icon(Icons.Default.CloudDownload, contentDescription = null) },
+                            onClick = {
+                                showOverflowMenu = false
+                                onOpenYouTube()
+                            }
+                        )
+                    }
+                }
             }
         },
         badge = when {
