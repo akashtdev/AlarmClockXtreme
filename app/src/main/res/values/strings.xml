@@ -1408,7 +1408,6 @@
     <string name="alarm_list_title">Alarms</string>
     <string name="alarm_list_resume_alarms">Resume alarms</string>
     <string name="alarm_list_group_all">All</string>
-    <string name="alarm_list_quick_alarms">Quick alarms</string>
     <string name="alarm_list_power_nap">Power nap</string>
     <string name="alarm_list_nap_rings_at">Rings at %1$s</string>
     <string name="alarm_list_nap_start">Start %1$d min nap</string>
@@ -2452,7 +2451,6 @@
     <string name="alarmfiring_nfc_wrong_tag">Wrong tag. Try the registered tag.</string>
     <string name="alarmfiring_barcode_wrong_code">Wrong code. Scan the registered barcode.</string>
     <string name="alarmfiring_location_not_locked">No saved place is set, so location dismissal isn’t locked.</string>
-    <string name="alarm_list_quick_alarm_for">Set quick alarm for %1$s</string>
     <string name="alarm_list_share_default_title">Alarm %1$s</string>
     <string name="dashboard_your_area">your area</string>
     <string name="dashboard_weather_fallback_title">Weather</string>
@@ -2602,7 +2600,8 @@
     <string name="alarm_edit_app_block_on">On</string>
     <string name="alarm_edit_app_block_turn_on">Turn on</string>
     <string name="alarm_edit_app_block_rules_hint">Phone and emergency calls are never blocked. A block lasts at most 4 hours and can’t be ended early. Restarting the phone doesn’t end it.</string>
-    <string name="alarm_edit_app_block_restricted_hint">Installed outside the Play Store? If Android greys out the switch, open App info for this app, tap ⋮ and choose Allow restricted settings first.</string>
+    <string name="alarm_edit_app_block_restricted_hint">Says “Restricted setting” or “for your security”? Android does that for apps installed outside an app store. Tap Turn on once and let it fail, then open App info, tap ⋮ (top right), choose Allow restricted settings, confirm, and come back to tap Turn on again.</string>
+    <string name="alarm_edit_app_block_open_app_info">Open App info</string>
     <string name="alarm_edit_app_block_needs_permission">Turn on the blocking permission, or the apps won’t actually be blocked.</string>
     <plurals name="alarm_edit_app_block_running"><item quantity="one">A block is running now: %1$d minute left.</item><item quantity="other">A block is running now: %1$d minutes left.</item></plurals>
     <string name="alarm_edit_app_block_disclosure_title">Allow app blocking</string>

@@ -1352,7 +1352,6 @@
     <string name="alarm_list_title">アラーム</string>
     <string name="alarm_list_resume_alarms">アラームを再開</string>
     <string name="alarm_list_group_all">すべて</string>
-    <string name="alarm_list_quick_alarms">クイックアラーム</string>
     <string name="alarm_list_power_nap">パワーナップ</string>
     <string name="alarm_list_nap_rings_at">%1$s に鳴ります</string>
     <string name="alarm_list_nap_start">%1$d分の仮眠を始める</string>
@@ -2311,7 +2310,6 @@
     <string name="alarmfiring_nfc_wrong_tag">タグが違います。登録されたタグを試してください。</string>
     <string name="alarmfiring_barcode_wrong_code">コードが違います。登録されたバーコードをスキャンしてください。</string>
     <string name="alarmfiring_location_not_locked">保存済みの場所が設定されていないため、位置情報による停止ロックはかかっていません。</string>
-    <string name="alarm_list_quick_alarm_for">%1$s にクイックアラームを設定</string>
     <string name="alarm_list_share_default_title">アラーム %1$s</string>
     <string name="dashboard_your_area">お住まいの地域</string>
     <string name="dashboard_weather_fallback_title">天気</string>
@@ -2500,6 +2498,7 @@
     <string name="alarm_edit_app_block_turn_on">オンにする</string>
     <string name="alarm_edit_app_block_rules_hint">電話と緊急通報はブロックされません。ブロックは最長 4 時間で、途中で解除することはできません。端末を再起動しても終わりません。</string>
     <string name="alarm_edit_app_block_restricted_hint">Play ストア以外からインストールしましたか？スイッチがグレー表示の場合は、このアプリの「アプリ情報」を開き、⋮ から「制限付き設定を許可」を選んでください。</string>
+    <string name="alarm_edit_app_block_open_app_info">アプリ情報を開く</string>
     <string name="alarm_edit_app_block_needs_permission">ブロックの権限をオンにしないと、アプリは実際にはブロックされません。</string>
     <plurals name="alarm_edit_app_block_running"><item quantity="other">現在ブロック中です。残り %1$d 分。</item></plurals>
     <string name="alarm_edit_app_block_disclosure_title">アプリのブロックを許可</string>

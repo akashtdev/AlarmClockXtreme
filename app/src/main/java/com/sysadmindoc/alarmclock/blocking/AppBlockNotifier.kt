@@ -42,7 +42,13 @@ object AppBlockNotifier {
             .setSmallIcon(R.drawable.ic_alarm)
             .setContentTitle(context.getString(R.string.app_block_notification_title))
             .setContentText(text)
-            .setOngoing(true)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            // Only pinned while the block is really enforced; otherwise the
+            // user can swipe it away.
+            .setOngoing(enforced)
+            // Android removes it by itself when the countdown reaches zero,
+            // even if nothing in the app is running then to cancel it.
+            .setTimeoutAfter(block.remainingMillis.coerceAtLeast(1L))
             .setOnlyAlertOnce(true)
             .setSilent(true)
             .setShowWhen(true)

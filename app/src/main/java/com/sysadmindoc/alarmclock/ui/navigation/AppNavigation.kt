@@ -177,6 +177,19 @@ internal fun NavController.navigateToTab(route: String) {
     }
 }
 
+/**
+ * For a switch between two bottom-bar tabs: true when the target tab sits to
+ * the right of the current one, false when to the left. Null when either
+ * route is not a tab, so the caller keeps its push/pop default.
+ */
+private fun tabDirection(fromRoute: String?, toRoute: String?): Boolean? {
+    val routes = bottomNavItems.map { it.screen.route }
+    val from = routes.indexOf(fromRoute)
+    val to = routes.indexOf(toRoute)
+    if (from < 0 || to < 0 || from == to) return null
+    return to > from
+}
+
 private const val ONBOARDING_VERSION = 1
 private const val ONBOARDING_DONE_KEY = "onboarding_complete_v$ONBOARDING_VERSION"
 
@@ -428,17 +441,24 @@ private fun AppNavHost(
         navController = navController,
         startDestination = startDest,
         modifier = modifier,
+        // Between two bottom-bar tabs the direction follows the tabs' order
+        // (a tab to the right slides in from the right), whatever the back
+        // stack did. Everything else keeps the push/pop direction.
         enterTransition = {
-            slideInHorizontally(initialOffsetX = { it / 4 }) + fadeIn()
+            val forward = tabDirection(initialState.destination.route, targetState.destination.route) ?: true
+            slideInHorizontally(initialOffsetX = { if (forward) it / 4 else -it / 4 }) + fadeIn()
         },
         exitTransition = {
-            slideOutHorizontally(targetOffsetX = { -it / 6 }) + fadeOut(targetAlpha = 0.72f)
+            val forward = tabDirection(initialState.destination.route, targetState.destination.route) ?: true
+            slideOutHorizontally(targetOffsetX = { if (forward) -it / 6 else it / 6 }) + fadeOut(targetAlpha = 0.72f)
         },
         popEnterTransition = {
-            slideInHorizontally(initialOffsetX = { -it / 4 }) + fadeIn()
+            val forward = tabDirection(initialState.destination.route, targetState.destination.route) ?: false
+            slideInHorizontally(initialOffsetX = { if (forward) it / 4 else -it / 4 }) + fadeIn()
         },
         popExitTransition = {
-            slideOutHorizontally(targetOffsetX = { it / 4 }) + fadeOut(targetAlpha = 0.72f)
+            val forward = tabDirection(initialState.destination.route, targetState.destination.route) ?: false
+            slideOutHorizontally(targetOffsetX = { if (forward) -it / 6 else it / 4 }) + fadeOut(targetAlpha = 0.72f)
         }
     ) {
         composable(Screen.Onboarding.route) {

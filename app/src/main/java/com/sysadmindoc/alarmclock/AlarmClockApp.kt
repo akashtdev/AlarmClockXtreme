@@ -93,6 +93,7 @@ class AlarmClockApp : Application(), Configuration.Provider {
         if (unlockedStartupComplete) return
         unlockedStartupComplete = true
         ReliabilityDoctor.recordCurrentBuildFingerprint(this)
+        runCatching { com.sysadmindoc.alarmclock.blocking.AppBlockController.clearStaleNotification(this) }
         unlockReceiver?.let { receiver ->
             runCatching { unregisterReceiver(receiver) }
             unlockReceiver = null

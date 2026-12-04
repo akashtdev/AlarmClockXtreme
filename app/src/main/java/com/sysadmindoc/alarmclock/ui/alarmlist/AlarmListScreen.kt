@@ -705,11 +705,6 @@ fun AlarmListScreen(
                     }
                 }
 
-                item {
-                    Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
-                        QuickAlarmRow(onQuickAlarm = viewModel::createQuickAlarm)
-                    }
-                }
                 }
 
                 val alarmListPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 88.dp)
@@ -1339,36 +1334,6 @@ private fun PowerNapCard(
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold
             )
-        }
-    }
-}
-
-@Composable
-private fun QuickAlarmRow(
-    onQuickAlarm: (Int) -> Unit
-) {
-    AppSurfaceCard(contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp)) {
-        AppSectionTitle(
-            title = stringResource(R.string.alarm_list_quick_alarms)
-        )
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            listOf(10, 30, 60, 120).forEach { minutes ->
-                val label = if (minutes < 60) {
-                    stringResource(R.string.alarmlist_min, minutes)
-                } else {
-                    pluralStringResource(R.plurals.alarmlist_hours, minutes / 60, minutes / 60)
-                }
-                AppFilterChip(
-                    label = label,
-                    selected = false,
-                    accessibilityLabel = stringResource(R.string.alarm_list_quick_alarm_for, label),
-                    onClick = { onQuickAlarm(minutes) },
-                )
-            }
         }
     }
 }

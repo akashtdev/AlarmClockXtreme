@@ -25,6 +25,11 @@ object AppBlockController {
         AppBlockNotifier.show(context, block, enforced = isAccessibilityEnabled(context))
     }
 
+    /** Removes a leftover notification when no block is running any more. */
+    fun clearStaleNotification(context: Context) {
+        if (AppBlockStore.active(context) == null) AppBlockNotifier.cancel(context)
+    }
+
     fun isAccessibilityEnabled(context: Context): Boolean {
         val expected = ComponentName(context, AppBlockAccessibilityService::class.java)
         val enabled = Settings.Secure.getString(

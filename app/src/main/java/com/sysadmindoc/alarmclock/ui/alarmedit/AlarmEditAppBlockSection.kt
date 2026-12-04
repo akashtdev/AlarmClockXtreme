@@ -222,11 +222,17 @@ internal fun AppBlockSectionContent(
                 stringResource(R.string.alarm_edit_app_block_needs_permission),
                 tone = HintTone.Warning
             )
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                SettingsHint(
-                    stringResource(R.string.alarm_edit_app_block_restricted_hint),
-                    tone = HintTone.Neutral
-                )
+        }
+        if ((!accessibilityOn || !adminOn) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            // Android 13+ blocks Accessibility (and on newer versions device
+            // admin) for apps installed outside an app store until the user
+            // allows "restricted settings" for this app in App info.
+            SettingsHint(
+                stringResource(R.string.alarm_edit_app_block_restricted_hint),
+                tone = HintTone.Neutral
+            )
+            AppTextButton(onClick = { openAppInfo(context) }) {
+                Text(stringResource(R.string.alarm_edit_app_block_open_app_info))
             }
         }
         SettingsHint(
@@ -271,6 +277,16 @@ internal fun AppBlockSectionContent(
                 showPicker = false
             },
             onDismiss = { showPicker = false }
+        )
+    }
+}
+
+private fun openAppInfo(context: Context) {
+    runCatching {
+        context.startActivity(
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                .setData(android.net.Uri.fromParts("package", context.packageName, null))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         )
     }
 }
